@@ -1,22 +1,45 @@
-import { getQuotes } from '@/sanity/lib/fetch'
+import Link from 'next/link'
+import {client} from '@/sanity/lib/client'
+import Pager from '@/components/Pager'
 
-export default async function Home() {
-  const quotes = await getQuotes()
+const PAGE_SIZE = 10
+
+export default async function Home({searchParams}: {searchParams: Promise<{page?: string}>}) {
+  const {page} = await searchParams
+  const current = Math.max(1, parseInt(page ?? '1') || 1)
+  const start = (current - 1) * PAGE_SIZE
+
+  const {quotes, total} = await client.fetch(
+    `{
+      "quotes": *[_type == "quote"] | order(publishedAt desc)[$start...$end]{_id, text, author, "slug": slug.current},
+      "total": count(*[_type == "quote"])
+    }`,
+    {start, end: start + PAGE_SIZE},
+    {next: {revalidate: 60}},
+  )
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE))
 
   return (
-    <div className="space-y-12">
-      {quotes.map((q) => (
-        <figure key={q._id} className="border-l-2 border-royal pl-6">
-          <blockquote className="font-serif text-2xl leading-relaxed">
-            <span className="text-eggplant">&ldquo;</span>{q.text}<span className="text-eggplant">&rdquo;</span>
-          </blockquote>
-          <figcaption className="mt-3 text-sm text-slate-600">
-            <span className="font-medium text-royal">{q.book?.title}</span>
-            {' · '}{q.book?.author}{q.page ? ` · p. ${q.page}` : ''}
-          </figcaption>
-          {q.note && <p className="mt-3 text-sm italic text-slate-500">{q.note}</p>}
-        </figure>
-      ))}
-    </div>
+    <>
+      <h1 className="page-title">Index</h1>
+      <ol className="index">
+        {quotes.map((q: any, i: number) => (
+          <li key={q._id}>
+            <Link href={`/quotes/${q.slug}`}>
+              <span className="num">{String(start + i + 1).padStart(2, '0')}</span>
+              <span>
+                <span className="q">{q.text}</span>
+                {q.author && <div className="by">— {q.author}</div>}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+      <Pager
+        prev={current > 1 ? `/?page=${current - 1}` : null}
+        next={current < pages ? `/?page=${current + 1}` : null}
+        mid={`${current} / ${pages}`}
+      />
+    </>
   )
 }

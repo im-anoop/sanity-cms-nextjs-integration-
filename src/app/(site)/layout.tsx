@@ -1,19 +1,12 @@
-import { getSiteSettings } from '@/sanity/lib/fetch'
+import Header from '@/components/Header'
+import Footer from '@/components/Footer'
 
-export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSiteSettings()
-
+export default function SiteLayout({children}: {children: React.ReactNode}) {
   return (
-    <div className="mx-auto max-w-2xl px-6">
-      <header className="flex items-baseline justify-between py-10">
-        <a href="/" className="font-serif text-xl text-eggplant">
-          {settings?.title ?? 'Anoop'}
-        </a>
-        {settings?.tagline && (
-          <span className="text-sm text-royal">{settings.tagline}</span>
-        )}
-      </header>
-      <main className="pb-24">{children}</main>
+    <div className="shell">
+      <Header />
+      <main className="main">{children}</main>
+      <Footer />
     </div>
   )
 }

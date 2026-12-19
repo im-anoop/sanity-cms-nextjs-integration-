@@ -1,5 +1,6 @@
-import { book } from './book'
-import { quote } from './quote'
-import { siteSettings } from './siteSettings'
+import type {SchemaTypeDefinition} from 'sanity'
+import {quote} from './quote'
+import {book} from './book'
 
-export const schema = { types: [book, quote, siteSettings] }
+export const schemaTypes: SchemaTypeDefinition[] = [quote, book]
+export const schema = {types: schemaTypes}

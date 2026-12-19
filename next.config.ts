@@ -1,5 +1,5 @@
-import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV !== 'production'
+
 const csp = [
   "default-src 'self'",
   // Next.js needs inline scripts for hydration; eval only in dev (hot reload)
@@ -22,21 +22,11 @@ const securityHeaders = [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
 ]
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   poweredByHeader: false,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
   async headers() {
-        return [
+    return [
       // Basic headers on every route, including /studio
       { source: '/(.*)', headers: securityHeaders },
       // CSP on the public site only (not the Studio)
@@ -45,7 +35,7 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'Content-Security-Policy', value: csp }],
       },
     ]
-  }
-};
+  },
+}
 
-export default nextConfig;
+export default nextConfig
