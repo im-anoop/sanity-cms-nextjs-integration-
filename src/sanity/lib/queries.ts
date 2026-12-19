@@ -6,3 +6,11 @@ export const QUOTES_QUERY = defineQuery(`
     "book": book->{ title, author }
   }
 `)
+export type QuoteItem = {
+  _id: string
+  text: string
+  page?: number | null
+  note?: string | null
+  tags?: string[] | null
+  book?: { title: string; author: string } | null
+}
