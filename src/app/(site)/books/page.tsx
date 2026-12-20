@@ -1,5 +1,12 @@
+import type {Metadata} from 'next'
 import Link from 'next/link'
 import {client} from '@/sanity/lib/client'
+
+export const metadata: Metadata = {
+  title: 'Books',
+  description: 'Read books page by page.',
+  alternates: {canonical: '/books'},
+}
 
 export default async function Books() {
   const books = await client.fetch(

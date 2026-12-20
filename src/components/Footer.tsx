@@ -9,9 +9,11 @@ export default function Footer() {
       <div className="foot">
         <div
           className="foot-left"
-          style={{display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '0.9rem', flexWrap: 'nowrap'}}
+          style={{display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '0.75rem', minWidth: 0}}
         >
-          <span style={{whiteSpace: 'nowrap'}}>© {new Date().getFullYear()} Anoop Kumar</span>
+          <span style={{whiteSpace: 'nowrap', fontSize: '0.8rem'}}>
+            © {new Date().getFullYear()} Anoop Kumar
+          </span>
           <span className="social" style={{display: 'inline-flex', alignItems: 'center', gap: '0.75rem'}}>
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
