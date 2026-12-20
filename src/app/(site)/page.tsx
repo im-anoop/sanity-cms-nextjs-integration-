@@ -2,7 +2,7 @@ import Link from 'next/link'
 import {client} from '@/sanity/lib/client'
 import Pager from '@/components/Pager'
 
-const PAGE_SIZE = 10
+const PAGE_SIZE = 5
 
 export default async function Home({searchParams}: {searchParams: Promise<{page?: string}>}) {
   const {page} = await searchParams

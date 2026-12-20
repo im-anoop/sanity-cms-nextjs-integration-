@@ -9,6 +9,7 @@
   --line: #cfe3f1;
   --accent: var(--eggplant);
   --serif: "Source Serif 4 Variable", "Times New Roman", Times, serif;
+  --footer-h: 48px;
 }
 
 * { box-sizing: border-box; }
@@ -23,8 +24,7 @@ a { color: inherit; text-decoration: none; }
 button { font-family: inherit; }
 
 .shell { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
-.main { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 1.25rem 1.1rem 2.5rem; }
-
+.main { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 1.25rem 1.1rem calc(var(--footer-h) + env(safe-area-inset-bottom) + 2rem); }
 /* ---------- header (minimal on phones) ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 20; background: var(--bg);
@@ -74,9 +74,9 @@ h1.page-title { font-size: 1.5rem; line-height: 1.3; margin: 0 0 1rem; }
 
 /* ---------- pager: sticky thumb-reach bar on phones ---------- */
 .pager {
-  position: sticky; bottom: 0; z-index: 10;
+  position: sticky; bottom: calc(var(--footer-h) + env(safe-area-inset-bottom)); z-index: 10;
   display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
-  margin: 2rem -1.1rem 0; padding: 0.25rem 1.1rem calc(0.25rem + env(safe-area-inset-bottom));
+  margin: 2rem -1.1rem 0; padding: 0.25rem 1.1rem;
   background: var(--bg); border-top: 1px solid var(--line); font-size: 1rem;
 }
 .pager a, .pager .off { display: flex; align-items: center; min-height: 48px; padding: 0 0.25rem; }
@@ -85,10 +85,15 @@ h1.page-title { font-size: 1.5rem; line-height: 1.3; margin: 0 0 1rem; }
 .pager .mid { color: var(--muted); font-size: 0.9rem; }
 
 /* ---------- footer (very minimal on phones) ---------- */
-.site-footer { border-top: 3px solid var(--royal); font-size: 0.85rem; color: var(--muted); }
+.site-footer {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  background: var(--bg); box-shadow: 0 -3px 0 var(--royal);
+  font-size: 0.85rem; color: var(--muted);
+}
 .foot {
   max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 1rem;
-  padding: 0.9rem 1rem calc(0.9rem + env(safe-area-inset-bottom));
+  height: calc(var(--footer-h) + env(safe-area-inset-bottom));
+  padding: 0 1rem env(safe-area-inset-bottom);
 }
 .foot nav { display: none; }
 .foot-left { display: flex; align-items: center; gap: 0.9rem; }
@@ -99,7 +104,7 @@ h1.page-title { font-size: 1.5rem; line-height: 1.3; margin: 0 0 1rem; }
 /* ---------- laptop and larger ---------- */
 @media (min-width: 701px) {
   body { font-size: 1.125rem; }
-  .main { padding: 2.5rem 1.25rem 3.5rem; }
+  .main { padding: 2.5rem 1.25rem calc(var(--footer-h) + 3rem); }
   .bar { min-height: 60px; }
   .brand { font-size: 1.4rem; }
 
@@ -118,7 +123,7 @@ h1.page-title { font-size: 1.5rem; line-height: 1.3; margin: 0 0 1rem; }
   .pager { position: static; margin: 3rem 0 0; padding: 1.25rem 0 0; }
   .pager a:hover { text-decoration: underline; }
 
-  .foot { justify-content: space-between; padding: 1.25rem; }
+    .foot { justify-content: space-between; padding: 0 1.25rem env(safe-area-inset-bottom); }
   .foot nav { display: flex; gap: 1.5rem; }
   .foot a:hover { color: var(--eggplant); }
 }
