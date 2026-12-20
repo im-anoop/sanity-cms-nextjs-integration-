@@ -28,7 +28,7 @@ button { font-family: inherit; }
 /* ---------- header (minimal on phones) ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 20; background: var(--bg);
-  border-top: 3px solid var(--royal); border-bottom: 1px solid var(--line);
+   border-bottom: 1px solid var(--line);
   padding-top: env(safe-area-inset-top);
 }
 .bar {
@@ -51,7 +51,7 @@ button { font-family: inherit; }
   background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 10px 20px rgba(28, 36, 51, .08);
 }
 .nav.open { display: flex; }
-.nav a { padding: 1rem 1.25rem; min-height: 52px; font-size: 1.1rem; border-top: 1px solid var(--line); }
+.nav a { padding: 1rem 1.25rem; min-height: 52px; font-size: 1.1rem; }
 .nav a.active { color: var(--eggplant); border-left: 3px solid var(--royal); }
 
 /* ---------- index list ---------- */
